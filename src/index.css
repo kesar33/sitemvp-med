@@ -1,0 +1,97 @@
+/* Глобальные стили приложения
+ * Здесь подключаем Tailwind директивы и можем добавлять свои базовые классы
+ * При необходимости можно менять шрифты, отступы по умолчанию и т.д.
+ */
+@import './styles/fonts.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Базовые стили для шрифтов */
+@layer base {
+  /* Заголовки с "Med" и крупные заголовки - bold */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+  
+  /* Подзаголовки - medium */
+  .subtitle, .text-subtitle, .text-lg, .text-xl {
+    @apply font-medium;
+  }
+  
+  /* Основной текст - light */
+  p, .text-body, .description, .text-base, .text-sm, .text-xs {
+    @apply font-light;
+  }
+  
+  /* Кнопки - medium, но текст "Найти" - bold */
+  button, .btn, .link {
+    @apply font-medium;
+  }
+  
+  button:has(.find-text), .btn:has(.find-text), .link:has(.find-text) {
+    @apply font-bold;
+  }
+  
+  .find-text {
+    @apply font-bold;
+  }
+  
+  .header-nav-text {
+    @apply font-bold;
+  }
+  
+  .header-button-text {
+    @apply font-bold;
+  }
+  
+  .search-label-text {
+    @apply font-bold;
+  }
+  
+  /* Текст в карточках - light */
+  .card-text {
+    @apply font-light;
+  }
+  
+  /* Исключения для личного кабинета */
+  body:not(.dashboard-page) h1,
+  body:not(.dashboard-page) h2,
+  body:not(.dashboard-page) h3,
+  body:not(.dashboard-page) h4,
+  body:not(.dashboard-page) h5,
+  body:not(.dashboard-page) h6 {
+    @apply font-bold;
+  }
+  
+  body:not(.dashboard-page) .subtitle,
+  body:not(.dashboard-page) .text-subtitle,
+  body:not(.dashboard-page) .text-lg,
+  body:not(.dashboard-page) .text-xl {
+    @apply font-medium;
+  }
+  
+  body:not(.dashboard-page) p,
+  body:not(.dashboard-page) .text-body,
+  body:not(.dashboard-page) .description,
+  body:not(.dashboard-page) .text-base,
+  body:not(.dashboard-page) .text-sm,
+  body:not(.dashboard-page) .text-xs {
+    @apply font-light;
+  }
+  
+  body:not(.dashboard-page) button,
+  body:not(.dashboard-page) .btn,
+  body:not(.dashboard-page) .link {
+    @apply font-medium;
+  }
+  
+  body:not(.dashboard-page) .card-text {
+    @apply font-light;
+  }
+}
+
+/* Пример: свой класс-кнопка для повторного использования */
+.btn {
+  @apply inline-flex items-center justify-center rounded-md bg-brand px-4 py-2 text-white hover:bg-brand-dark transition;
+}
